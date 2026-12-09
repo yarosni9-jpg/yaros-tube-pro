@@ -34,7 +34,7 @@ import java.io.IOException;
  */
 final class DownloadStorage {
     private static final String TAG = "DownloadStorage";
-    private static final String FOLDER = "MeeTube";
+    private static final String FOLDER = "YarosTubePro";
 
     /** An output the muxer can write to, plus what is needed to finish or abandon it. */
     static final class Target {
@@ -82,12 +82,10 @@ final class DownloadStorage {
             values.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
             values.put(MediaStore.MediaColumns.MIME_TYPE, mime);
             values.put(MediaStore.MediaColumns.RELATIVE_PATH,
-                    (audioOnly ? "Music" : "Movies") + File.separator + FOLDER);
+                    Environment.DIRECTORY_DOWNLOADS + File.separator + FOLDER);
             values.put(MediaStore.MediaColumns.IS_PENDING, 1);
 
-            Uri collection = audioOnly
-                    ? MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
-                    : MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
+            Uri collection = MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
             Uri uri = resolver.insert(collection, values);
             if (uri == null) {
                 throw new IOException("media store refused the file");
@@ -251,7 +249,7 @@ final class DownloadStorage {
             }
             path = parent.substring(root.length());
         } else {
-            path = (audioOnly ? "Music" : "Movies") + "/" + FOLDER;
+            path = Environment.DIRECTORY_DOWNLOADS + "/" + FOLDER;
         }
         return DocumentsContract.buildDocumentUri(STORAGE_AUTHORITY, "primary:" + path);
     }
@@ -295,6 +293,13 @@ final class DownloadStorage {
 
     @Nullable
     private File legacyDir() {
+        File publicDownloads = new File(
+                Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), FOLDER);
+        //noinspection ResultOfMethodCallIgnored
+        publicDownloads.mkdirs();
+        if (publicDownloads.isDirectory() && publicDownloads.canWrite()) {
+            return publicDownloads;
+        }
         File[] dirs = mContext.getExternalMediaDirs();
         File base = dirs != null && dirs.length > 0 ? dirs[0] : null;
         if (base == null) {

@@ -4543,6 +4543,9 @@ public class MobileBrowseActivity extends MobileActivity
         int[] ids = {NavTabs.showHome(this) ? MediaGroup.TYPE_HOME : NavTabs.NONE, // MEETUBE(issue #213)
                 NavTabs.get(this, NavTabs.FIRST), NavTabs.get(this, NavTabs.SECOND)};
         for (int id : ids) {
+            if (id == MediaGroup.TYPE_SHORTS && com.newtube.mobile.ui.common.FocusMode.isOn(this)) {
+                continue;
+            }
             BrowseSection match = id == NavTabs.NONE ? null : findPreferredSection(enabledSections, chosen, id,
                     id == MediaGroup.TYPE_HOME ? R.string.header_home : 0);
 
@@ -4633,8 +4636,10 @@ public class MobileBrowseActivity extends MobileActivity
         }
         // MEETUBE(nav tabs): the tabs may have been changed in Settings (a no-op when they weren't).
         rebuildNavigation();
-        if (!NavTabs.showHome(this) && !mYouShowing && mCurrentSectionId == MediaGroup.TYPE_HOME) {
-            mBottomNav.post(() -> { // MEETUBE(issue #213): Home was just removed in Settings; after the rebuild
+        if ((!NavTabs.showHome(this) && !mYouShowing && mCurrentSectionId == MediaGroup.TYPE_HOME)
+                || (com.newtube.mobile.ui.common.FocusMode.isOn(this) && !mYouShowing
+                        && mCurrentSectionId == MediaGroup.TYPE_SHORTS)) {
+            mBottomNav.post(() -> { // MEETUBE(issue #213): Home or Shorts was just removed in Settings; after the rebuild
                 int landing = landingItemId();
                 mSuppressNavCallback = true;
                 mBottomNav.setSelectedItemId(landing);

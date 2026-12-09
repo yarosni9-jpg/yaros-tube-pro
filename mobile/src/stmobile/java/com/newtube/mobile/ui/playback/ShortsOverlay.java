@@ -807,6 +807,10 @@ final class ShortsOverlay {
         if (!mPausedShown) {
             mOverlay.findViewById(R.id.mobile_shorts_mute).setVisibility(View.GONE); // paused-only, as YouTube's
         }
+        if (com.newtube.mobile.ui.common.FocusMode.isOn(mOverlay.getContext())) {
+            mOverlay.findViewById(R.id.mobile_shorts_comments).setVisibility(View.GONE);
+            mOverlay.findViewById(R.id.mobile_shorts_comments_count).setVisibility(View.GONE);
+        }
     }
 
     /** Moves each button (with the label under it, in the column) to the end in the saved order. */

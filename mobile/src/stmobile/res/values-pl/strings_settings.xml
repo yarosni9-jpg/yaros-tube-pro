@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="mobile_settings_restart_needed">Uruchom ponownie MeeTube, aby zastosować tę zmianę</string>
+    <string name="mobile_settings_restart_needed">Uruchom ponownie Yaros Tube Pro, aby zastosować tę zmianę</string>
     <string name="mobile_settings_restart">Uruchom ponownie</string>
     <string name="mobile_settings_off">Wył.</string>
     <string name="mobile_settings_more">Więcej</string>
@@ -80,13 +80,13 @@
     <string name="mobile_settings_battery_light_desc">Bez animacji i zwykłe szkło zamiast matowego rozmycia</string>
     <string name="mobile_settings_battery_keep">Zostaw efekty</string>
     <string name="mobile_settings_battery_keep_desc">Wszystko wygląda i porusza się jak zwykle</string>
-    <string name="mobile_settings_battery_note">Animacje, matowe szkło i płynna soczewka odświeżają ekran wiele razy na sekundę. Gdy w ustawieniach telefonu włączone jest oszczędzanie baterii, MeeTube może je pominąć, by oszczędzać energię. Wracają, gdy oszczędzanie baterii się wyłączy.</string>
+    <string name="mobile_settings_battery_note">Animacje, matowe szkło i płynna soczewka odświeżają ekran wiele razy na sekundę. Gdy w ustawieniach telefonu włączone jest oszczędzanie baterii, Yaros Tube Pro może je pominąć, by oszczędzać energię. Wracają, gdy oszczędzanie baterii się wyłączy.</string>
     <string name="mobile_battery_saver_ask">Oszczędzanie baterii jest włączone. Wyłączyć animacje i matowe szkło na ten czas?</string>
     <string name="mobile_battery_saver_ask_action">Wyłącz</string>
     <string name="mobile_settings_storage_device">Pamięć urządzenia</string>
     <string name="mobile_settings_storage_used">Zajęte: %1$s z %2$s</string>
     <string name="mobile_settings_storage_free">Wolne: %1$s</string>
-    <string name="mobile_settings_storage_app">Używane przez MeeTube</string>
+    <string name="mobile_settings_storage_app">Używane przez Yaros Tube Pro</string>
     <string name="mobile_settings_storage_total">Łącznie: %1$s</string>
     <string name="mobile_settings_storage_app_size">Aplikacja</string>
     <string name="mobile_settings_storage_cache">Pamięć podręczna filmów i obrazów</string>
@@ -99,7 +99,7 @@
     <string name="mobile_settings_advanced_summary">Strumieniowanie, sieć i poprawki</string>
     <string name="mobile_settings_about">O aplikacji</string>
     <string name="mobile_settings_coffee">Postaw mi kawę</string>
-    <string name="mobile_settings_coffee_summary">Jeśli lubisz MeeTube i chcesz wesprzeć projekt</string>
+    <string name="mobile_settings_coffee_summary">Jeśli lubisz Yaros Tube Pro i chcesz wesprzeć projekt</string>
     <string name="mobile_settings_language">Język</string>
     <string name="mobile_settings_country">Lokalizacja</string>
     <string name="mobile_settings_start_screen">Ekran startowy</string>
@@ -120,7 +120,7 @@
     <string name="mobile_settings_nav_labels">Nazwy kart</string>
     <string name="mobile_settings_nav_labels_summary">Pokazuj nazwę każdej karty pod jej ikoną na dolnym pasku</string>
     <string name="mobile_settings_brand_name">Nazwa aplikacji na górnym pasku</string>
-    <string name="mobile_settings_brand_name_summary">Pokazuj napis MeeTube obok ikony u góry. Wyłączone: tylko ikona</string>
+    <string name="mobile_settings_brand_name_summary">Pokazuj napis Yaros Tube Pro obok ikony u góry. Wyłączone: tylko ikona</string>
     <string name="mobile_settings_top_bar">Zawsze pokazuj górny pasek</string>
     <string name="mobile_settings_top_bar_summary">Górny pasek zostaje na ekranie podczas przewijania, zamiast się chować</string>
     <string name="mobile_settings_search_fab">Przycisk wyszukiwania, gdy pasek się chowa</string>
@@ -204,7 +204,7 @@
     <string name="mobile_settings_watch_history_auto">Według ustawienia YouTube</string>
     <string name="mobile_settings_watch_history_auto_desc">Zapisywana, jeśli konto YouTube przechowuje historię</string>
     <string name="mobile_settings_watch_history_on">Zawsze zapisuj</string>
-    <string name="mobile_settings_watch_history_on_desc">Włącza historię oglądania YouTube przy każdym uruchomieniu MeeTube</string>
+    <string name="mobile_settings_watch_history_on_desc">Włącza historię oglądania YouTube przy każdym uruchomieniu Yaros Tube Pro</string>
     <string name="mobile_settings_watch_history_off">Nie zapisuj i nie pokazuj</string>
     <string name="mobile_settings_watch_history_off_desc">Przestaje zapisywać, co oglądasz, i ukrywa historię</string>
     <string name="mobile_settings_watch_history_off_shown">Nie zapisuj, ale pokazuj</string>
@@ -219,7 +219,7 @@
     <string name="mobile_settings_clear_search_history">Wyczyść historię wyszukiwania</string>
     <string name="mobile_settings_clear_search_history_summary">Usuwa wyszukiwania zapisane na tym telefonie</string>
     <string name="mobile_settings_clear_search_history_confirm">Wyczyścić historię wyszukiwania?</string>
-    <string name="mobile_settings_clear_search_history_body">Wyszukiwania zapisane przez MeeTube na tym telefonie zostaną usunięte. Tego nie można cofnąć.</string>
+    <string name="mobile_settings_clear_search_history_body">Wyszukiwania zapisane przez Yaros Tube Pro na tym telefonie zostaną usunięte. Tego nie można cofnąć.</string>
     <string name="mobile_settings_backup_now">Utwórz kopię teraz</string>
     <string name="mobile_settings_backup_now_summary">Zapisuje ustawienia w: %1$s</string>
     <string name="mobile_settings_backup_done">Kopia zapisana</string>
@@ -227,7 +227,7 @@
     <string name="mobile_settings_restore_summary">Z kopii w: %1$s</string>
     <string name="mobile_settings_auto_backup">Automatyczna kopia zapasowa</string>
     <string name="mobile_settings_auto_backup_off">Nigdy</string>
-    <string name="mobile_settings_backup_note">Kopia zawiera wszystko, co ustawisz w MeeTube. To, co należy do konta YouTube, np. subskrypcje i historia, zostaje na koncie.</string>
+    <string name="mobile_settings_backup_note">Kopia zawiera wszystko, co ustawisz w Yaros Tube Pro. To, co należy do konta YouTube, np. subskrypcje i historia, zostaje na koncie.</string>
     <string name="mobile_settings_home_layout">Układ strony głównej</string>
     <string name="mobile_settings_app_icon">Ikona aplikacji</string>
     <string name="mobile_app_icon_default">Klasyczna (domyślna)</string>
@@ -253,7 +253,7 @@
     <string name="mobile_loader_glass_orb">Szklana kula</string>
     <string name="mobile_loader_morphing_blob">Płynna kropla</string>
     <string name="mobile_loader_glass_orbit">Szklana orbita</string>
-    <string name="mobile_app_icon_pending">Uruchom ponownie MeeTube, aby wszędzie użyć nowej ikony, lub zmieni się po wyjściu z aplikacji</string>
+    <string name="mobile_app_icon_pending">Uruchom ponownie Yaros Tube Pro, aby wszędzie użyć nowej ikony, lub zmieni się po wyjściu z aplikacji</string>
     <string name="mobile_settings_home_layout_feed">Kanał</string>
     <string name="mobile_settings_home_layout_feed_desc">Jedna lista filmów, jak w YouTube</string>
     <string name="mobile_settings_home_layout_rows">Wiersze</string>
@@ -286,7 +286,7 @@
     <string name="mobile_settings_video_layout_list_desc">Mała miniatura obok tytułu, więcej filmów na ekranie</string>
     <string name="mobile_settings_screen_off">Odtwarzaj przy wyłączonym ekranie</string>
     <string name="mobile_settings_screen_off_on">Zezwolono: oszczędzanie baterii nie zatrzyma dźwięku</string>
-    <string name="mobile_settings_screen_off_off">Oszczędzanie baterii może zatrzymać dźwięk. Dotknij, aby zezwolić MeeTube na działanie w tle</string>
+    <string name="mobile_settings_screen_off_off">Oszczędzanie baterii może zatrzymać dźwięk. Dotknij, aby zezwolić Yaros Tube Pro na działanie w tle</string>
     <string name="mobile_settings_seek_thumb">Uchwyt paska przewijania</string>
     <string name="mobile_settings_seek_thumb_dot">Kropka</string>
     <string name="mobile_settings_seek_thumb_picture">Twój obraz</string>
@@ -317,7 +317,7 @@
     <string name="mobile_settings_remember_speed_video">Dla każdego filmu</string>
     <string name="mobile_settings_remember_speed_all">Taka sama dla wszystkich filmów</string>
     <string name="mobile_settings_remember_speed_none">Nie zapamiętuj</string>
-    <string name="mobile_settings_remember_speed_none_desc">Powrót do 1x przy każdym uruchomieniu MeeTube</string>
+    <string name="mobile_settings_remember_speed_none_desc">Powrót do 1x przy każdym uruchomieniu Yaros Tube Pro</string>
     <string name="mobile_settings_speed_list">Prędkości w „Więcej prędkości”</string>
     <string name="mobile_settings_speed_list_basic">Krótka lista</string>
     <string name="mobile_settings_speed_list_fine">Drobne kroki</string>
@@ -360,7 +360,7 @@
     <string name="mobile_settings_loudness">Wyrównuj głośność</string>
     <string name="mobile_settings_loudness_summary">Ścisza głośne filmy do normalnego poziomu YouTube</string>
     <string name="mobile_settings_player_volume">Głośność odtwarzacza</string>
-    <string name="mobile_settings_quality_data_saver_note">Gdy Oszczędzanie danych w Androidzie jest włączone, MeeTube buforuje mniej na danych komórkowych.</string>
+    <string name="mobile_settings_quality_data_saver_note">Gdy Oszczędzanie danych w Androidzie jest włączone, Yaros Tube Pro buforuje mniej na danych komórkowych.</string>
     <string name="mobile_settings_caption_style">Styl</string>
     <string name="mobile_settings_caption_size">Rozmiar</string>
     <string name="mobile_settings_caption_position">Odległość od dołu</string>
@@ -387,7 +387,7 @@
     <string name="mobile_settings_dearrow_thumbnails">Lepsze miniatury</string>
     <string name="mobile_settings_dearrow_thumbnails_summary">Zastępuje miniatury klatkami wybranymi przez społeczność</string>
     <string name="mobile_settings_dearrow_note">DeArrow otrzymuje identyfikatory filmów widocznych na listach.</string>
-    <string name="mobile_settings_advanced_note">Większość osób nigdy ich nie potrzebuje. Zmieniają sposób strumieniowania i łączenia MeeTube.</string>
+    <string name="mobile_settings_advanced_note">Większość osób nigdy ich nie potrzebuje. Zmieniają sposób strumieniowania i łączenia Yaros Tube Pro.</string>
     <string name="mobile_settings_streaming">Strumieniowanie</string>
     <string name="mobile_settings_buffer">Bufor</string>
     <string name="mobile_settings_buffer_low_desc">Około 25 sekund naprzód. Zużywa najmniej pamięci</string>
@@ -418,7 +418,7 @@
     <string name="mobile_settings_chapter_popup_summary">Pokazuje nazwę każdego rozdziału na jego początku. Dotknij, aby przejść do następnego</string>
     <string name="mobile_settings_network">Sieć</string>
     <string name="mobile_settings_proxy">Serwer proxy</string>
-    <string name="mobile_settings_proxy_summary">Przesyła ruch MeeTube przez serwer proxy HTTP lub SOCKS</string>
+    <string name="mobile_settings_proxy_summary">Przesyła ruch Yaros Tube Pro przez serwer proxy HTTP lub SOCKS</string>
     <string name="mobile_settings_dns">Wyszukiwanie serwerów YouTube</string>
     <string name="mobile_settings_dns_ipv4">Najpierw IPv4</string>
     <string name="mobile_settings_dns_ipv4_desc">Domyślne. Naprawia sieci z niedziałającym IPv6</string>
@@ -444,7 +444,7 @@
     <string name="mobile_settings_playlists_style_grid_short">Playlisty</string>
     <string name="mobile_settings_playlists_style_rows_short">Filmy</string>
     <string name="mobile_settings_interface_size_sample">Tak wygląda tytuł filmu w tym rozmiarze</string>
-    <string name="mobile_settings_interface_size_sample_meta">MeeTube · 1,2 mln wyświetleń · 2 dni temu</string>
+    <string name="mobile_settings_interface_size_sample_meta">Yaros Tube Pro · 1,2 mln wyświetleń · 2 dni temu</string>
     <string name="mobile_settings_tab_glow">Poświata kart</string>
     <string name="mobile_settings_tab_glow_white">Biała</string>
     <string name="mobile_settings_tab_glow_white_desc">Zwykła biała poświata (szara w jasnym motywie)</string>
@@ -453,7 +453,7 @@
     <string name="mobile_settings_tab_glow_tabs">Kolory kart</string>
     <string name="mobile_settings_tab_glow_tabs_desc">Każda karta świeci własnym kolorem</string>
     <string name="mobile_settings_tab_glow_accent">Akcent</string>
-    <string name="mobile_settings_tab_glow_accent_desc">Każda karta świeci czerwienią MeeTube</string>
+    <string name="mobile_settings_tab_glow_accent_desc">Każda karta świeci czerwienią Yaros Tube Pro</string>
     <string name="mobile_settings_tab_glow_off">Wył.</string>
     <string name="mobile_settings_you_glow">Poświata strony Mój profil</string>
     <string name="mobile_settings_you_glow_accent_desc">Światło w górnym rogu strony Mój profil przyjmuje kolor akcentu</string>
@@ -490,22 +490,22 @@
     <string name="mobile_settings_transfer_export_summary">Zachowaj je na później lub przenieś na inny telefon</string>
     <string name="mobile_settings_transfer_share">Udostępnij ustawienia znajomemu</string>
     <string name="mobile_settings_transfer_share_summary">Wyślij plik ustawień na czacie lub e-mailem</string>
-    <string name="mobile_settings_transfer_share_text">Moje ustawienia MeeTube. W MeeTube: Ustawienia &gt; Kopia zapasowa &gt; Importuj ustawienia z pliku</string>
+    <string name="mobile_settings_transfer_share_text">Moje ustawienia Yaros Tube Pro. W Yaros Tube Pro: Ustawienia &gt; Kopia zapasowa &gt; Importuj ustawienia z pliku</string>
     <string name="mobile_settings_transfer_import">Importuj ustawienia z pliku</string>
     <string name="mobile_settings_transfer_import_summary">Wczytaj zapisany plik ustawień lub plik od znajomego</string>
-    <string name="mobile_settings_transfer_import_confirm">Ustawienia zostaną zastąpione ustawieniami z pliku, a MeeTube uruchomi się ponownie. Konta, historia oglądania, pobrane pliki i hasła pozostaną bez zmian.</string>
+    <string name="mobile_settings_transfer_import_confirm">Ustawienia zostaną zastąpione ustawieniami z pliku, a Yaros Tube Pro uruchomi się ponownie. Konta, historia oglądania, pobrane pliki i hasła pozostaną bez zmian.</string>
     <string name="mobile_settings_transfer_import_button">Importuj</string>
     <string name="mobile_settings_transfer_saved">Ustawienia zapisane</string>
-    <string name="mobile_settings_transfer_imported">Ustawienia zaimportowane. MeeTube uruchamia się ponownie</string>
+    <string name="mobile_settings_transfer_imported">Ustawienia zaimportowane. Yaros Tube Pro uruchamia się ponownie</string>
     <string name="mobile_settings_transfer_failed">Nie udało się zapisać pliku ustawień</string>
-    <string name="mobile_settings_transfer_not_settings">To nie jest plik ustawień MeeTube</string>
+    <string name="mobile_settings_transfer_not_settings">To nie jest plik ustawień Yaros Tube Pro</string>
     <string name="mobile_settings_stable_volume">Stabilna głośność</string>
     <string name="mobile_settings_stable_volume_summary">Pozwól, by skompresowany dźwięk YouTube łagodził głośne i ciche fragmenty. Dotyczy następnego otwartego filmu</string>
     <string name="mobile_settings_audio_language">Język dźwięku</string>
     <string name="mobile_settings_audio_language_original">Oryginalny</string>
     <string name="mobile_settings_audio_language_original_desc">Własny język filmu</string>
     <string name="mobile_settings_audio_language_app">Język aplikacji</string>
-    <string name="mobile_settings_audio_language_app_desc">Ustawienie Język w MeeTube lub języki Androida, gdy jest ustawiony systemowy</string>
+    <string name="mobile_settings_audio_language_app_desc">Ustawienie Język w Yaros Tube Pro lub języki Androida, gdy jest ustawiony systemowy</string>
     <string name="mobile_settings_audio_language_system">Języki systemu</string>
     <string name="mobile_settings_audio_language_system_desc">Preferowane języki Androida, w ich kolejności</string>
     <string name="mobile_settings_auto_dubs">Dubbing automatyczny</string>
@@ -621,7 +621,7 @@
     <string name="mobile_settings_shorts_nav">Pasek nawigacji w Shorts</string>
     <string name="mobile_settings_shorts_nav_summary">Pasek nawigacji zostaje pod shortem. Wyłączone: Shorts zajmują cały ekran, a pasek się chowa</string>
     <string name="mobile_settings_download_gallery">Pokazuj pobrane pliki w Galerii i Plikach</string>
-    <string name="mobile_settings_download_gallery_summary">Po wyłączeniu tej opcji nowe pliki będą widoczne tylko w MeeTube. Nie pojawią się w galerii ani w menedżerach plików</string>
+    <string name="mobile_settings_download_gallery_summary">Po wyłączeniu tej opcji nowe pliki będą widoczne tylko w Yaros Tube Pro. Nie pojawią się w galerii ani w menedżerach plików</string>
     <string name="mobile_settings_download_wifi">Pobieraj tylko przez Wi-Fi</string>
     <string name="mobile_settings_download_wifi_summary">Gdy korzystasz z danych komórkowych, pobieranie czeka na połączenie z Wi-Fi</string>
     <string name="mobile_download_wifi_wait">Dodano do kolejki. Pobieranie rozpocznie się po połączeniu z Wi-Fi</string>
@@ -650,13 +650,13 @@
         <item quantity="other">Wszystkie subskrybowane kanały oprócz %d wyciszonych</item>
     </plurals>
     <string name="mobile_settings_notify_no_channels">Najpierw zaloguj się lub zasubskrybuj kanał</string>
-    <string name="mobile_settings_notify_reliable">Po zamknięciu MeeTube</string>
+    <string name="mobile_settings_notify_reliable">Po zamknięciu Yaros Tube Pro</string>
     <string name="mobile_settings_notify_background">Działanie w tle</string>
-    <string name="mobile_settings_notify_background_on">Zezwolono. MeeTube sprawdza, czy są nowe filmy, także po zamknięciu aplikacji</string>
-    <string name="mobile_settings_notify_background_off">Brak zezwolenia. Telefon może przestać sprawdzać, czy są nowe filmy, gdy zamkniesz MeeTube. Dotknij, aby zezwolić</string>
+    <string name="mobile_settings_notify_background_on">Zezwolono. Yaros Tube Pro sprawdza, czy są nowe filmy, także po zamknięciu aplikacji</string>
+    <string name="mobile_settings_notify_background_off">Brak zezwolenia. Telefon może przestać sprawdzać, czy są nowe filmy, gdy zamkniesz Yaros Tube Pro. Dotknij, aby zezwolić</string>
     <string name="mobile_settings_notify_system">Dźwięk i wygląd</string>
-    <string name="mobile_settings_notify_system_summary">Ustawienia powiadomień MeeTube na tym telefonie</string>
-    <string name="mobile_settings_notify_note">MeeTube okresowo sprawdza, czy są nowe filmy. Powiadomienie może się więc pojawić z opóźnieniem. Android pozwala sprawdzać to najwyżej raz na 15 minut. Na niektórych telefonach (m.in. Infinix, Xiaomi, Oppo i Vivo) trzeba też zezwolić MeeTube na działanie w tle. Możesz to zrobić powyżej.</string>
+    <string name="mobile_settings_notify_system_summary">Ustawienia powiadomień Yaros Tube Pro na tym telefonie</string>
+    <string name="mobile_settings_notify_note">Yaros Tube Pro okresowo sprawdza, czy są nowe filmy. Powiadomienie może się więc pojawić z opóźnieniem. Android pozwala sprawdzać to najwyżej raz na 15 minut. Na niektórych telefonach (m.in. Infinix, Xiaomi, Oppo i Vivo) trzeba też zezwolić Yaros Tube Pro na działanie w tle. Możesz to zrobić powyżej.</string>
     <string name="mobile_settings_brand_label">Własna nazwa aplikacji</string>
     <string name="mobile_settings_brand_label_summary">%1$s. Dotknij, aby zmienić nazwę (maks. %2$d znaków)</string>
     <string name="mobile_settings_brand_label_body">Nazwa w lewym górnym rogu (maks. %1$d znaków)</string>
@@ -686,7 +686,7 @@
     <string name="mobile_settings_font_file_failed">Nie można użyć tego pliku jako czcionki. Wybierz plik TTF lub OTF o rozmiarze do 30 MB</string>
     <string name="mobile_settings_nav_style">Styl paska nawigacji</string>
     <string name="mobile_settings_nav_style_summary">Ten styl obowiązuje też w MeeTune. Dotknij karty w podglądzie, aby zobaczyć animację przejścia.</string>
-    <string name="mobile_settings_nav_style_meetube">MeeTube</string>
+    <string name="mobile_settings_nav_style_meetube">Yaros Tube Pro</string>
     <string name="mobile_settings_nav_style_glassy">Błyszczące szkło</string>
     <string name="mobile_settings_nav_style_jelly">Prosta galaretka</string>
     <string name="mobile_settings_nav_size">Rozmiar</string>
@@ -699,7 +699,7 @@
     <string name="mobile_settings_nav_lens_refraction">Załamanie światła w soczewce</string>
     <string name="mobile_settings_nav_lens_frost">Zmatowienie soczewki</string>
     <string name="mobile_settings_nav_reset">Przywróć domyślne ustawienia paska nawigacji</string>
-    <string name="mobile_settings_nav_reset_summary">Przywraca domyślny styl, rozmiar i odstępy paska MeeTube oraz ustawienia szkła, soczewki, poświaty, nazw kart i ukrywania paska</string>
+    <string name="mobile_settings_nav_reset_summary">Przywraca domyślny styl, rozmiar i odstępy paska Yaros Tube Pro oraz ustawienia szkła, soczewki, poświaty, nazw kart i ukrywania paska</string>
     <string name="mobile_settings_ambient_speed">Szybkość zmian poświaty</string>
     <string name="mobile_settings_ambient_instant">Natychmiast, co 0,25 s</string>
     <string name="mobile_settings_ambient_fast">Szybko, co 0,5 s</string>
@@ -771,14 +771,14 @@
     <string name="discord_signed_in">Zalogowano jako %1$s</string>
     <string name="discord_signed_in_plain">Zalogowano</string>
     <string name="discord_signin_title">Zalogować się do Discorda?</string>
-    <string name="discord_signin_warning">Discord nie udostępnia aplikacjom oficjalnej metody ustawiania statusu. Dlatego MeeTube loguje się na Twoje konto tak samo jak aplikacja Discord. Dane logowania są przechowywane na tym telefonie w postaci zaszyfrowanej i wysyłane tylko do Discorda. Regulamin Discorda zabrania takiego sposobu logowania. Jego użycie może skutkować ograniczeniem konta.</string>
+    <string name="discord_signin_warning">Discord nie udostępnia aplikacjom oficjalnej metody ustawiania statusu. Dlatego Yaros Tube Pro loguje się na Twoje konto tak samo jak aplikacja Discord. Dane logowania są przechowywane na tym telefonie w postaci zaszyfrowanej i wysyłane tylko do Discorda. Regulamin Discorda zabrania takiego sposobu logowania. Jego użycie może skutkować ograniczeniem konta.</string>
     <string name="discord_signin">Zaloguj się</string>
     <string name="discord_signin_failed">Nie udało się zalogować do Discorda</string>
     <string name="discord_signout_title">Wylogować się z Discorda?</string>
-    <string name="discord_signout_message">Status odtwarzania zniknie, a MeeTube poprosi Discord o zakończenie tej sesji.</string>
+    <string name="discord_signout_message">Status odtwarzania zniknie, a Yaros Tube Pro poprosi Discord o zakończenie tej sesji.</string>
     <string name="discord_signout">Wyloguj się</string>
     <string name="discord_show_videos">Pokazuj filmy</string>
-    <string name="discord_show_videos_summary">Oglądanie w MeeTube</string>
+    <string name="discord_show_videos_summary">Oglądanie w Yaros Tube Pro</string>
     <string name="discord_show_music">Pokazuj muzykę</string>
     <string name="discord_show_music_summary">Słuchanie w MeeTune</string>
     <string name="discord_note">Podczas odtwarzania Twój status na Discordzie pokazuje tytuł, nazwę kanału lub wykonawcę oraz czas odtwarzania. Status znika, gdy wstrzymasz odtwarzanie.</string>

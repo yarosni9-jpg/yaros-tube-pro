@@ -274,6 +274,7 @@ public class MobilePlaybackActivity extends MobileActivity
     /** MEETUBE(up-next): the "Up next in N" card over an ended video. */
     private NextCountdown mNextCountdown;
     private ImageButton mSubtitlesButton;
+    private ImageButton mSleepTimerButton;
     private ImageButton mMoreButton;
     /** The controls on a frosted disc of the video (GlassDrawable), when Frosted player buttons is on. */
     private View[] mGlassControls = new View[0];
@@ -1151,6 +1152,7 @@ public class MobilePlaybackActivity extends MobileActivity
         mCastDuration = findViewById(R.id.mobile_cast_duration);
         mCastSeekBar = findViewById(R.id.mobile_cast_seekbar);
         mSubtitlesButton = findViewById(R.id.mobile_player_subtitles);
+        mSleepTimerButton = findViewById(R.id.mobile_player_sleep_timer);
         mMoreButton = findViewById(R.id.mobile_player_more);
         mPrevButton = findViewById(R.id.mobile_player_previous);
         mNextButton = findViewById(R.id.mobile_player_next);
@@ -1160,7 +1162,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // with Player buttons on Minimal, no discs at all (applyButton).
         com.newtube.mobile.ui.common.GlassSource videoGlass =
                 com.newtube.mobile.ui.common.Glass.isPlayerFrost(this) ? findViewById(R.id.mobile_player_glass) : null;
-        for (View control : new View[] {mBackButton, mAudioButton, mMeeTuneButton, mCastButton, mSubtitlesButton, mMoreButton,
+        for (View control : new View[] {mBackButton, mAudioButton, mMeeTuneButton, mSleepTimerButton, mCastButton, mSubtitlesButton, mMoreButton,
                 mPrevButton, mNextButton, mFullscreenButton, mActionsToggle}) {
             com.newtube.mobile.ui.common.GlassDrawable.applyButton(control, videoGlass, dp(4), true,
                     !com.newtube.mobile.ui.common.Glass.buttonBubble(this, getResources().getResourceEntryName(control.getId())));
@@ -1191,7 +1193,7 @@ public class MobilePlaybackActivity extends MobileActivity
             com.newtube.mobile.ui.common.GlassDrawable.apply(pill, videoGlass, 0);
         }
         if (videoGlass != null) {
-            mGlassControls = new View[] {mBackButton, mAudioButton, mMeeTuneButton, mCastButton, mSubtitlesButton, mMoreButton,
+            mGlassControls = new View[] {mBackButton, mAudioButton, mMeeTuneButton, mSleepTimerButton, mCastButton, mSubtitlesButton, mMoreButton,
                     mPrevButton, mNextButton, mFullscreenButton, mActionsToggle, mPlayPauseButton, time, mActionsRow,
                     mPlayerLock, mPlayerUnlock, mSpeedPill, mQualityPill};
         }
@@ -1791,6 +1793,11 @@ public class MobilePlaybackActivity extends MobileActivity
 
         // Gear menu: quality/speed/PiP plus the long tail of SmartTube player actions
         // (see openPlayerMenu). The top-right row stays a YouTube-style trio: cast, CC, gear.
+        if (mSleepTimerButton != null) {
+            mSleepTimerButton.setOnClickListener(v -> showSleepTimerSheet());
+            syncSleepTimerButton();
+        }
+        SleepTimer.setOnStateChanged(() -> runOnUiThread(this::syncSleepTimerButton));
         if (mMoreButton != null) {
             mMoreButton.setOnClickListener(v -> openPlayerMenu());
         }
@@ -2062,7 +2069,7 @@ public class MobilePlaybackActivity extends MobileActivity
     private void sizePlayerControls(boolean compact) {
         int icon = compact ? dp(40) : getResources().getDimensionPixelSize(R.dimen.mobile_player_icon_button);
         int pad = compact ? dp(10) : dp(12);
-        for (View button : new View[] {mBackButton, mAudioButton, mMeeTuneButton, mCastButton, mSubtitlesButton, mMoreButton,
+        for (View button : new View[] {mBackButton, mAudioButton, mMeeTuneButton, mSleepTimerButton, mCastButton, mSubtitlesButton, mMoreButton,
                 mPrevButton, mNextButton, mFullscreenButton}) {
             if (button != null) {
                 ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) button.getLayoutParams();
@@ -2735,6 +2742,17 @@ public class MobilePlaybackActivity extends MobileActivity
         PlayerTransitionBridge.LaunchSnapshot launch = PlayerTransitionBridge.take();
 
         mIsResumed = true;
+        syncSleepTimerButton();
+        if (com.newtube.mobile.ui.common.FocusMode.isOn(this)) {
+            if (mWatchCommentsEntry != null) {
+                setCommentsEntryVisibility(View.GONE);
+            }
+            if (mCommentsPanel != null && mCommentsPanel.isOpen()) {
+                mCommentsPanel.close();
+            }
+        } else if (mWatchCommentsEntry != null && mCommentsKey != null) {
+            setCommentsEntryVisibility(View.VISIBLE);
+        }
         applyAmbientSetting(); // MEETUBE(ambient): the Settings switch, read on every resume
         if (mControlsVisible && !isPlayerSheetShown()) {
             // NEWTUBE(sheet-landscape): back from a picker screen (Repeat, Zoom...) that held the
@@ -3028,6 +3046,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
     @Override
     protected void onDestroy() {
+        SleepTimer.setOnStateChanged(null);
         mCrossfade.stop();
         mWatchtime.stop();
         Utils.removeCallbacks(mChaptersListTick);
@@ -3798,7 +3817,10 @@ public class MobilePlaybackActivity extends MobileActivity
         ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) mTitleView.getLayoutParams();
         lp.setMarginStart(dp(full ? 16 : 104));
         lp.topMargin = dp(full ? 62 : 10);
-        lp.setMarginEnd(dp(full ? 16 : 148 + (mMeeTuneButton != null && mMeeTuneButton.getVisibility() == View.VISIBLE ? 48 : 0)));
+        int optionsEnd = 148
+                + (mSleepTimerButton != null && mSleepTimerButton.getVisibility() == View.VISIBLE ? 48 : 0)
+                + (mMeeTuneButton != null && mMeeTuneButton.getVisibility() == View.VISIBLE ? 48 : 0);
+        lp.setMarginEnd(dp(full ? 16 : optionsEnd));
         mTitleView.setLayoutParams(lp);
         // Landscape: centred on the top row's buttons (issue #165); upright: its first line at the top.
         // Both: TextView.setMinHeight leaves the View-level floor (the layout's minHeight) in place,
@@ -6331,6 +6353,8 @@ public class MobilePlaybackActivity extends MobileActivity
                 () -> showPlayerSheet(com.newtube.mobile.ui.settings.EqualizerSheet.create(this)));
         addMenuRow(content, sheet, R.drawable.ic_player_volume_up, R.string.mobile_settings_player_volume,
                 playerVolumeLabel(), true, this::showVolumeSheet);
+        addMenuRow(content, sheet, R.drawable.ic_player_volume_up, R.string.mobile_player_volume_boost,
+                volumeBoostLabel(), true, this::showVolumeBoostSheet);
         addMenuRow(content, sheet, R.drawable.ic_player_autoplay, R.string.mobile_player_autoplay,
                 stateLabel(isAutoplayOn()), false, this::toggleAutoplay);
         addMenuRow(content, sheet, R.drawable.ic_player_sleep_timer, R.string.mobile_player_sleep_timer,
@@ -11971,6 +11995,12 @@ public class MobilePlaybackActivity extends MobileActivity
         }
     }
 
+    private void syncSleepTimerButton() {
+        if (mSleepTimerButton != null) {
+            mSleepTimerButton.setSelected(SleepTimer.picked() != SleepTimer.OFF);
+        }
+    }
+
     private String sleepTimerLabel() {
         int picked = SleepTimer.picked();
         return picked == SleepTimer.END_OF_VIDEO ? getString(meeTuneSong() ? R.string.meetune_sleep_end_of_song : R.string.mobile_sleep_end_of_video)
@@ -12003,6 +12033,55 @@ public class MobilePlaybackActivity extends MobileActivity
 
     private String playerVolumeLabel() {
         return Math.round(playerVolume() * 100) + "%";
+    }
+
+    private int currentBoostPercent() {
+        float vol = playerVolume();
+        if (vol >= 1.45f) {
+            return 60;
+        }
+        if (vol > 1.05f) {
+            return 30;
+        }
+        return 0;
+    }
+
+    private String volumeBoostLabel() {
+        int boost = currentBoostPercent();
+        return boost == 0 ? "0%" : "+" + boost + "%";
+    }
+
+    private void showVolumeBoostSheet() {
+        cancelAutoHide();
+        boolean song = meeTuneSong();
+        BottomSheetDialog dialog = Haptics.watch(new BottomSheetDialog(this));
+        View content = getLayoutInflater().inflate(R.layout.sheet_mobile_speed, null);
+        dialog.setContentView(content);
+        ((TextView) content.findViewById(R.id.speed_sheet_title)).setText(R.string.mobile_player_volume_boost);
+        content.findViewById(R.id.speed_sheet_more).setVisibility(View.GONE);
+
+        LinearLayout list = content.findViewById(R.id.speed_sheet_list);
+        int current = currentBoostPercent();
+        int[] levels = {0, 30, 60};
+        for (int level : levels) {
+            String label = level == 0 ? getString(R.string.mobile_volume_boost_off) : "+" + level + "%";
+            addQualityRow(list, label, level == current, () -> {
+                float volume = 1f + level / 100f;
+                com.newtube.mobile.player.AudioEffects.applyPlayerVolume(volume);
+                if (song) {
+                    com.newtube.mobile.ui.meetune.MeeTune.setVolume(MobilePlaybackActivity.this, volume);
+                } else {
+                    PlayerData.instance(MobilePlaybackActivity.this).setPlayerVolume(volume);
+                }
+                String shortLabel = level == 0 ? "0%" : "+" + level + "%";
+                com.newtube.mobile.ui.common.MobileSnackbar.show(this,
+                        getString(R.string.mobile_volume_boost_toast, shortLabel));
+                dialog.dismiss();
+            });
+        }
+
+        dialog.setOnDismissListener(d -> armAutoHide());
+        showPlayerSheet(dialog);
     }
 
     /**
@@ -12273,6 +12352,14 @@ public class MobilePlaybackActivity extends MobileActivity
      * which only shows once there are comments: the row's reserved space means nothing there.
      */
     private void setCommentsEntryVisibility(int visibility) {
+        if (com.newtube.mobile.ui.common.FocusMode.isOn(this)) {
+            mCommentsEntryWas = View.GONE;
+            mWatchCommentsEntry.setVisibility(View.GONE);
+            if (mPlayerComments != null) {
+                mPlayerComments.setVisibility(View.GONE);
+            }
+            return;
+        }
         mCommentsEntryWas = visibility;
         mWatchCommentsEntry.setVisibility(mCommentsEntryHidden ? View.GONE : visibility);
         if (mPlayerComments != null) {
@@ -12286,7 +12373,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
     /** {@code focus}: the comments card's comment, scrolled to and lit once the panel is open. */
     private void onCommentsEntryClicked(@Nullable CommentItem focus) {
-        if (mCommentsKey == null || mCommentsPanel == null) {
+        if (com.newtube.mobile.ui.common.FocusMode.isOn(this) || mCommentsKey == null || mCommentsPanel == null) {
             return;
         }
         closeSidePanelsImmediately(); // MEETUBE(lyrics-panel): one panel at a time
@@ -12958,7 +13045,7 @@ public class MobilePlaybackActivity extends MobileActivity
             if (mCommentsPanel != null) {
                 mCommentsPanel.setSource(mWatchVideoId, mCommentsKey, metadata.getNewestCommentsKey(), commentsCount);
                 Utils.removeCallbacks(mPrefetchComments);
-                if (mCommentsKey != null) {
+                if (mCommentsKey != null && !com.newtube.mobile.ui.common.FocusMode.isOn(this)) {
                     Utils.postDelayed(mPrefetchComments, COMMENTS_PREFETCH_DELAY_MS);
                 }
             }
@@ -13560,8 +13647,12 @@ public class MobilePlaybackActivity extends MobileActivity
             // CC button's language. A red tint on the active thumb broke the no-tints rule.
             int icon = on ? R.drawable.ic_watch_thumb_up : R.drawable.ic_watch_thumb_up_outline;
             mWatchLikeIcon.setImageResource(icon);
+            mWatchLikeIcon.setColorFilter(getColorInt(on
+                    ? R.color.mobile_color_primary : R.color.mobile_color_on_surface));
             if (mPlayerLike != null) {
                 mPlayerLike.setImageResource(icon);
+                mPlayerLike.setColorFilter(getColorInt(on
+                        ? R.color.mobile_color_primary : R.color.mobile_player_on_video));
             }
             if (mWatchLike != null) {
                 mWatchLike.setSelected(on);
@@ -13582,6 +13673,11 @@ public class MobilePlaybackActivity extends MobileActivity
         } else if (buttonId == R.id.lb_control_closed_captioning && mSubtitlesButton != null) {
             // YouTube-style: filled CC glyph while captions are on, outlined while off.
             mSubtitlesButton.setImageResource(on ? R.drawable.ic_player_cc : R.drawable.ic_player_cc_off);
+            if (on) {
+                mSubtitlesButton.setColorFilter(getColorInt(R.color.mobile_color_primary));
+            } else {
+                mSubtitlesButton.clearColorFilter();
+            }
         } else if (buttonId == R.id.action_playlist_add && mWatchSaveIcon != null) {
             // In at least one playlist -> check glyph + "Saved", like YouTube's filled Save.
             mWatchSaveIcon.setImageResource(on ? R.drawable.ic_mobile_check : R.drawable.ic_player_playlist_add);

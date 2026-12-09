@@ -17,7 +17,7 @@ public final class SleepTimer {
     public static final int OFF = 0;
     static final int END_OF_VIDEO = -1;
     /** The sheet's choices, in minutes. */
-    static final int[] PRESETS = {OFF, 10, 15, 20, 30, 45, 60, 90, END_OF_VIDEO};
+    static final int[] PRESETS = {OFF, 15, 30, 45, 60, END_OF_VIDEO};
 
     private static final Handler HANDLER = new Handler(Looper.getMainLooper());
     private static final Runnable EXPIRE = SleepTimer::expire;
@@ -29,6 +29,7 @@ public final class SleepTimer {
     private static int sLastMinutes = 30;
     @Nullable private static ExoPlayer sPlayer;
     @Nullable private static Runnable sPause; // the live player's pause
+    @Nullable private static Runnable sOnStateChanged;
 
     private SleepTimer() {
     }
@@ -37,6 +38,10 @@ public final class SleepTimer {
         sPlayer = player;
         sPause = pause;
         player.setPauseAtEndOfMediaItems(sEndOfVideo);
+    }
+
+    static void setOnStateChanged(@Nullable Runnable onStateChanged) {
+        sOnStateChanged = onStateChanged;
     }
 
     static void detach(ExoPlayer player) {
@@ -63,6 +68,9 @@ public final class SleepTimer {
             long delayMs = minutes * 60_000L;
             sDeadlineMs = SystemClock.elapsedRealtime() + delayMs;
             HANDLER.postDelayed(EXPIRE, delayMs);
+        }
+        if (sOnStateChanged != null) {
+            sOnStateChanged.run();
         }
     }
 

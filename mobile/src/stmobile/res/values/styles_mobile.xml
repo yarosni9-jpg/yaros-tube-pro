@@ -51,9 +51,9 @@
         <item name="android:progressBarStyle">@style/Widget.MeeTube.Loader</item>
         <item name="android:progressBarStyleLarge">@style/Widget.MeeTube.Loader.Large</item>
         <item name="android:progressBarStyleSmall">@style/Widget.MeeTube.Loader.Small</item>
-        <!-- MEETUBE(accent): Ember, the red; Accent applies another palette's overlay. -->
-        <item name="meetubeAccent">#FFFF453A</item>
-        <item name="meetubeAccentDeep">#FFD7372D</item>
+        <!-- YAROS TUBE PRO(accent): PRO Gold (#FFD600) default; Accent applies another palette's overlay. -->
+        <item name="meetubeAccent">#FFFFD600</item>
+        <item name="meetubeAccentDeep">#FFC7A500</item>
         <!-- MEETUBE(youtube mode): rounded cards and the floating bar unless YouTube mode is on. -->
         <item name="meetubeCardCorner">@dimen/mobile_card_corner_radius</item>
         <item name="meetubeRowCorner">12dp</item>

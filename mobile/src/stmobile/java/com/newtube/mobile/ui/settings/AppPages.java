@@ -114,6 +114,10 @@ final class AppPages {
      */
     static SettingsPages.Page customize(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
+        rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_focus_mode),
+                context.getString(R.string.mobile_settings_focus_mode_summary),
+                () -> com.newtube.mobile.ui.common.FocusMode.isOn(context),
+                on -> com.newtube.mobile.ui.common.FocusMode.setOn(context, on)));
         rows.add(SettingsRow.page(context.getString(R.string.mobile_settings_customize_theme),
                 () -> context.getString(R.string.mobile_settings_customize_theme_summary), SettingsPages.CUSTOMIZE_THEME));
         rows.add(SettingsRow.page(context.getString(R.string.mobile_settings_customize_lists),
